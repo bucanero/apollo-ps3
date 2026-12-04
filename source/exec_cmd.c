@@ -6,6 +6,7 @@
 #include <sysutil/sysutil.h>
 #include <mbedtls/md5.h>
 #include <mini18n.h>
+#include <dbglogger_web.h>
 
 #include "saves.h"
 #include "menu.h"
@@ -273,7 +274,7 @@ static void copySaveHDD(const save_entry_t* save)
 		show_message(_("Error! Failed to copy Save-game %s"), save->dir_name);
 }
 
-static int webReqHandler(dWebRequest_t* req, dWebResponse_t* out, void* list)
+static int webReqHandler(web_request_t* req, web_response_t* out, void* list)
 {
 	list_node_t *node;
 	save_entry_t *item;
@@ -424,7 +425,7 @@ static int webReqHandler(dWebRequest_t* req, dWebResponse_t* out, void* list)
 	return 0;
 }
 
-static void enableWebServer(dWebReqHandler_t handler, void* data, int port)
+static void enableWebServer(web_handler_t handler, void* data, int port)
 {
 	union net_ctl_info ip_info;
 
@@ -432,10 +433,10 @@ static void enableWebServer(dWebReqHandler_t handler, void* data, int port)
 	netCtlGetInfo(NET_CTL_INFO_IP_ADDRESS, &ip_info);
 	LOG("Starting local web server %s:%d ...", ip_info.ip_address, port);
 
-	if (dbg_webserver_start(port, handler, data))
+	if (web_server_start(port, handler, data))
 	{
 		show_message("%s http://%s:%d\n%s", _("Web Server listening on:"), ip_info.ip_address, port, _("Press OK to stop the Server."));
-		dbg_webserver_stop();
+		web_server_stop();
 	}
 	else show_message(_("Error starting Web Server!"));
 }
@@ -2365,7 +2366,7 @@ void execCodeCommand(code_entry_t* code, const char* codecmd)
 			break;
 
 		case CMD_NET_WEBSERVER:
-			enableWebServer(dbg_simpleWebServerHandler, NULL, 8080);
+			enableWebServer(web_simple_handler, NULL, 8080);
 			code->activated = 0;
 			break;
 
