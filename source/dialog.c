@@ -7,8 +7,16 @@
 #include <sysutil/osk.h>
 #include <sysutil/sysutil.h>
 
+#include <io/pad.h>
+#include <tiny3d.h>
+#include <libfont.h>
+#include <mini18n.h>
+
 #include "menu.h"
 #include "types.h"
+#include "saves.h"
+
+extern padData paddata[];
 
 #define OSK_IME_DIALOG_MAX_TITLE_LENGTH  (128)
 #define OSK_IME_DIALOG_MAX_TEXT_LENGTH   (512)
@@ -71,6 +79,76 @@ int show_dialog(int tdialog, const char * format, ...)
     usleep(100 *1000);
 
     return (msg_dialog_action == 1);
+}
+
+#define LIST_DIALOG_LINE    20
+
+/*
+ * A list to pick from (as in apollo-ps2): `options` is NULL terminated. Up and
+ * down move, X picks, O cancels. Returns the index picked, or -1.
+ */
+int show_multi_dialog(const char** options, const char* msg)
+{
+    int sel = 0, count = 0, x = help_png_x, w = help_png_w, h, y;
+
+    while (options[count])
+        count++;
+
+    if (!count)
+        return -1;
+
+    h = 60 + count * LIST_DIALOG_LINE + 40;
+    y = (512 - h) / 2;
+
+    for (;;)
+    {
+        if (readPad(0))
+        {
+            if (paddata[0].BTN_CIRCLE)
+                return -1;
+
+            if (paddata[0].BTN_CROSS)
+                return sel;
+
+            if (paddata[0].BTN_UP && sel > 0)
+                sel--;
+
+            if (paddata[0].BTN_DOWN && sel + 1 < count)
+                sel++;
+        }
+
+        tiny3d_Clear(0xff000000, TINY3D_CLEAR_ALL);
+        tiny3d_AlphaTest(1, 0x10, TINY3D_ALPHA_FUNC_GEQUAL);
+        tiny3d_BlendFunc(1, TINY3D_BLEND_FUNC_SRC_RGB_SRC_ALPHA | TINY3D_BLEND_FUNC_SRC_ALPHA_SRC_ALPHA,
+            TINY3D_BLEND_FUNC_SRC_ALPHA_ONE_MINUS_SRC_ALPHA | TINY3D_BLEND_FUNC_SRC_RGB_ONE_MINUS_SRC_ALPHA,
+            TINY3D_BLEND_RGB_FUNC_ADD | TINY3D_BLEND_ALPHA_FUNC_ADD);
+        tiny3d_Project2D();
+
+        DrawBackgroundTexture(0, 0xFF);
+        DrawTexture(&menu_textures[help_png_index], x, y, 0, w, h, 0xFFFFFF00 | 0xFF);
+
+        SetFontSize(APP_FONT_SIZE_DESCRIPTION);
+        SetFontColor(APP_FONT_COLOR | 0xFF, 0);
+        SetFontAlign(FONT_ALIGN_SCREEN_CENTER);
+        DrawString(0, y + 15, msg);
+
+        SetFontSize(APP_FONT_SIZE_SELECTION);
+        for (int i = 0; i < count; i++)
+        {
+            int ly = y + 50 + i * LIST_DIALOG_LINE;
+
+            if (i == sel)
+                DrawTexture(&menu_textures[mark_line_png_index], x, ly, 0, w, menu_textures[mark_line_png_index].texture.height, 0xFFFFFF00 | 0xFF);
+
+            DrawString(0, ly, options[i]);
+        }
+
+        SetFontSize(APP_FONT_SIZE_SUBTEXT);
+        DrawFormatString(0, y + h - 25, "%c %s   %c %s", CHAR_BTN_X, _("OK"), CHAR_BTN_O, _("Cancel"));
+        SetFontAlign(FONT_ALIGN_LEFT);
+
+        tiny3d_Flip();
+    }
 }
 
 void init_progress_bar(const char* progress_bar_title, const char* msg)
