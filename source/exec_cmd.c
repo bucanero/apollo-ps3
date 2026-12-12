@@ -18,6 +18,7 @@
 #include "mcio.h"
 #include "dccard.h"
 #include "svpng.h"
+#include "lan_host.h"
 
 static char host_buf[256];
 
@@ -441,6 +442,122 @@ static void enableWebServer(web_handler_t handler, void* data, int port)
 		web_server_stop();
 	}
 	else show_message(_("Error starting Web Server!"));
+}
+
+static void* ps3_host_callback(int id, uint32_t* size);
+
+static void hostSavesLAN(void)
+{
+	char sys_name[64];
+	int ps3, ps2, ps1, dc;
+	union net_ctl_info ip_info;
+
+	memset(&ip_info, 0, sizeof(ip_info));
+	if (netCtlGetInfo(NET_CTL_INFO_IP_ADDRESS, &ip_info) < 0 || !ip_info.ip_address[0])
+	{
+		show_message(_("Error! No network connection"));
+		return;
+	}
+
+	init_loading_screen("Reading saves...");
+	snprintf(sys_name, sizeof(sys_name), "%s", (char*) ps3_host_callback(APOLLO_HOST_SYS_NAME, NULL));
+	int ok = lan_host_start(sys_name);
+	stop_loading_screen();
+
+	if (!ok)
+	{
+		show_message(_("Error starting Web Server!"));
+		return;
+	}
+
+	lan_host_count(&ps3, &ps2, &ps1, &dc);
+	LOG("LAN host on http://%s:8080/db/", ip_info.ip_address);
+	show_message("%s\nhttp://%s:8080/db/\n\nPS3: %d  PS2: %d  PS1: %d  DC: %d\n\n%s\n%s",
+		_("Sharing saves on the LAN. Online DB URL:"), ip_info.ip_address, ps3, ps2, ps1, dc,
+		_("Other Apollo apps can use this URL as their Online DB."), _("Press OK to stop the Server."));
+
+	init_loading_screen("Stopping server...");
+	lan_host_stop();
+	stop_loading_screen();
+}
+
+#define LAN_MAX_HOSTS   8
+
+// Finds the Apollo hosts on the LAN and lets the user pick one. The menu then
+// opens the Online DB on that host (see lan_connect_request).
+static void connectLAN(void)
+{
+	lan_disc_host_t hosts[LAN_MAX_HOSTS];
+	char labels[LAN_MAX_HOSTS][128];
+	const char* opts[LAN_MAX_HOSTS + 1];
+	char sys_name[64], url[256];
+	int n, sel, ok;
+
+	snprintf(sys_name, sizeof(sys_name), "%s", (char*) ps3_host_callback(APOLLO_HOST_SYS_NAME, NULL));
+
+	init_loading_screen("Searching for hosts...");
+	n = lan_find_hosts(sys_name, hosts, LAN_MAX_HOSTS);
+	stop_loading_screen();
+
+	if (n < 0)
+	{
+		show_message(_("Error! No network connection"));
+		return;
+	}
+
+	if (n == 0)
+	{
+		show_message("%s\n%s", _("No Apollo hosts found on the LAN."), _("Start \"Share saves on LAN\" on the other system, and try again."));
+		return;
+	}
+
+	for (int i = 0; i < n; i++)
+	{
+		char name[64] = "", plat[8] = "?";
+
+		lan_disc_get_field(hosts[i].info, "name", name, sizeof(name));
+		lan_disc_get_field(hosts[i].info, "plat", plat, sizeof(plat));
+		LOG("[LAN client] %s: %s", hosts[i].ip, hosts[i].info);
+
+		if (name[0])
+			snprintf(labels[i], sizeof(labels[i]), "%s  -  %.40s (%s)", hosts[i].ip, name, plat);
+		else
+			snprintf(labels[i], sizeof(labels[i]), "%s  (%s)", hosts[i].ip, plat);
+		opts[i] = labels[i];
+	}
+	opts[n] = NULL;
+
+	sel = show_multi_dialog(opts, _("Select a host"));
+	if (sel < 0)
+		return;
+
+	if (!lan_host_url(&hosts[sel], url, sizeof(url)) || strlen(url) >= sizeof(lan_db_url))
+		return;
+
+	// a system that answers discovery may still not serve saves (another
+	// program on the port, a firewall): check before leaving this menu
+	init_loading_screen("Connecting...");
+	{
+		char port[8] = "8080";
+
+		// a short TCP connect first: some systems' HTTP downloads can't time
+		// out while connecting (PS3: curl's sockets stay blocking)
+		lan_disc_get_field(hosts[sel].info, "port", port, sizeof(port));
+		ok = lan_disc_tcp_check(hosts[sel].ip, atoi(port), 3000) &&
+			http_download(url, "", APOLLO_LOCAL_CACHE "lanhost.html", 0);
+	}
+	stop_loading_screen();
+	unlink_secure(APOLLO_LOCAL_CACHE "lanhost.html");
+
+	if (!ok)
+	{
+		show_message("%s\n%s", _("Error! The host isn't answering:"), url);
+		return;
+	}
+
+	LOG("[LAN client] connecting to %s", url);
+	strcpy(lan_db_url, url);
+	lan_connect_request = 1;
 }
 
 static void* ps3_host_callback(int id, uint32_t* size)
@@ -2369,6 +2486,16 @@ void execCodeCommand(code_entry_t* code, const char* codecmd)
 
 		case CMD_NET_WEBSERVER:
 			enableWebServer(web_simple_handler, NULL, 8080);
+			code->activated = 0;
+			break;
+
+		case CMD_NET_LAN_HOST:
+			hostSavesLAN();
+			code->activated = 0;
+			break;
+
+		case CMD_NET_LAN_CONNECT:
+			connectLAN();
 			code->activated = 0;
 			break;
 

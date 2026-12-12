@@ -5,6 +5,7 @@
 #include <sys/process.h>
 #include <mini18n.h>
 
+#include "lan_host.h"
 #include "sfo.h"
 #include "saves.h"
 #include "common.h"
@@ -337,6 +338,14 @@ static void SetMenu(int id)
 			break;
 
 		case MENU_ONLINE_DB: //Cheats Online Menu
+			// leaving a LAN host: back to the configured Online DB next time
+			if (lan_db_url[0] && id == MENU_MAIN_SCREEN)
+			{
+				lan_db_url[0] = 0;
+				UnloadGameList(online_saves.list);
+				online_saves.list = NULL;
+			}
+
 			if (online_filter_changed && id == MENU_MAIN_SCREEN)
 			{
 				online_filter_changed = 0;
@@ -1127,6 +1136,30 @@ static void doSaveDetailsMenu(void)
 	Draw_CheatsMenu_View(selected_entry->name);
 }
 
+static void openLanHost(void)
+{
+	if (online_saves.list)
+	{
+		UnloadGameList(online_saves.list);
+		online_saves.list = NULL;
+	}
+
+	SetMenu(MENU_ONLINE_DB);
+
+	// the host's lists couldn't be read: stay here, with the configured DB
+	if (menu_id != MENU_ONLINE_DB)
+	{
+		lan_db_url[0] = 0;
+		return;
+	}
+
+	// SetMenu() only records where a menu was opened from when that isn't the
+	// menu it was opened from itself: opened here, from the patch menu, the
+	// Online DB would never be recorded as the games' menu, and leaving a game
+	// would come back here. Its own way back is the main screen anyway.
+	last_menu_id[MENU_ONLINE_DB] = MENU_MAIN_SCREEN;
+}
+
 static void doPatchMenu(void)
 {
 	// Check the pads.
@@ -1149,6 +1182,14 @@ static void doPatchMenu(void)
 
 			if (selected_centry->type == PATCH_COMMAND)
 				execCodeCommand(selected_centry, selected_centry->codes);
+
+			// "Find saves on LAN" picked a host: browse it in the Online DB menu
+			if (lan_connect_request)
+			{
+				lan_connect_request = 0;
+				openLanHost();
+				return;
+			}
 
 			if (selected_centry->activated)
 			{
