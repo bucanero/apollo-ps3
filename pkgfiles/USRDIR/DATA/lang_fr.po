@@ -1185,3 +1185,55 @@ msgstr "Erreur ! Impossible d'enregistrer les modifications dans :"
 #: main.c:207 main.c:211
 msgid "Open"
 msgstr "Ouvrir"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "Partage de sauvegardes en LAN : Se connecter à un hôte"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "Partage de sauvegardes en LAN : Démarrer le mode hôte"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "Partage des sauvegardes sur le LAN."
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "IP de l'hôte :"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "D'autres applications Apollo peuvent maintenant se connecter à ce système."
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "Sélectionnez un hôte"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "Saisir l'IP de l'hôte manuellement"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "Saisissez l'adresse IP de l'hôte"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "Erreur ! Adresse IP invalide :"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "Erreur ! L'hôte ne répond pas :"
+
+#: dialog.c
+msgid "OK"
+msgstr "OK"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "Annuler"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "Erreur ! Aucune connexion réseau"
