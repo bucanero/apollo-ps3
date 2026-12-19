@@ -1181,3 +1181,63 @@ msgstr ""
 #: main.c:207 main.c:211
 msgid "Open"
 msgstr ""
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr ""
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr ""
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr ""
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr ""
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr ""
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr ""
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr ""
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr ""
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr ""
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr ""
+
+#: dialog.c
+msgid "OK"
+msgstr ""
+
+#: dialog.c
+msgid "Cancel"
+msgstr ""
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr ""
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr ""
+
+#: saves.c
+msgid "Upload all Saves to FTP"
+msgstr ""

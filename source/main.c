@@ -12,6 +12,7 @@
 #include <dirent.h>
 #include <mini18n.h>
 
+#include "lan_host.h"
 #include "saves.h"
 #include "pfd.h"
 #include "util.h"
@@ -550,6 +551,12 @@ void update_trophy_path(char* path)
 
 void update_db_path(char* path)
 {
+	if (lan_db_url[0])
+	{
+		strcpy(path, lan_db_url);
+		return;
+	}
+
 	if (apollo_config.online_opt)
 	{
 		sprintf(path, "%s%016lX/", apollo_config.ftp_url, apollo_config.account_id);

@@ -1184,3 +1184,55 @@ msgstr "Σφάλμα! Αποτυχία αποθήκευσης αλλαγών σ�
 #: main.c:207 main.c:211
 msgid "Open"
 msgstr "Άνοιγμα"
+
+#: saves.c
+msgid "LAN Save Sharing: Connect to a host"
+msgstr "Κοινή χρήση αποθηκεύσεων LAN: Σύνδεση σε κεντρικό υπολογιστή"
+
+#: saves.c
+msgid "LAN Save Sharing: Start host mode"
+msgstr "Κοινή χρήση αποθηκεύσεων LAN: Έναρξη λειτουργίας κεντρικού υπολογιστή"
+
+#: exec_cmd.c
+msgid "Sharing saves on the LAN."
+msgstr "Κοινή χρήση αποθηκεύσεων στο LAN."
+
+#: exec_cmd.c
+msgid "Host IP:"
+msgstr "IP κεντρικού υπολογιστή:"
+
+#: exec_cmd.c
+msgid "Other Apollo apps can now connect to this system."
+msgstr "Άλλες εφαρμογές Apollo μπορούν τώρα να συνδεθούν σε αυτό το σύστημα."
+
+#: exec_cmd.c
+msgid "Select a host"
+msgstr "Επιλέξτε κεντρικό υπολογιστή"
+
+#: exec_cmd.c
+msgid "Enter host IP manually"
+msgstr "Χειροκίνητη εισαγωγή IP κεντρικού υπολογιστή"
+
+#: exec_cmd.c
+msgid "Enter the host's IP address"
+msgstr "Εισαγάγετε τη διεύθυνση IP του κεντρικού υπολογιστή"
+
+#: exec_cmd.c
+msgid "Error! Invalid IP address:"
+msgstr "Σφάλμα! Μη έγκυρη διεύθυνση IP:"
+
+#: exec_cmd.c
+msgid "Error! The host isn't answering:"
+msgstr "Σφάλμα! Ο κεντρικός υπολογιστής δεν απαντά:"
+
+#: dialog.c
+msgid "OK"
+msgstr "OK"
+
+#: dialog.c
+msgid "Cancel"
+msgstr "Άκυρο"
+
+#: exec_cmd.c
+msgid "Error! No network connection"
+msgstr "Σφάλμα! Δεν υπάρχει σύνδεση δικτύου"

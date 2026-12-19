@@ -4,8 +4,15 @@ All notable changes to the `apollo-ps3` project will be documented in this file.
 
 ## [Unreleased]()
 
+---
+
+## [v2.5.0](https://github.com/bucanero/apollo-ps3/releases/tag/v2.5.0) - 2026-12-25
+
 ### Added
 
+* LAN Save Sharing (Network Tools): copy saves between Apollo apps on the same network (PS2, PS3, PS4, PSP, Vita and Dreamcast)
+  - "LAN Save Sharing: Start host mode" shares this system's PS3 saves, and the PS2, PS1 and DC saves in its virtual memory cards, with the other Apollo apps, and shows the host's IP address
+  - "LAN Save Sharing: Connect to a host" finds the hosts on the network, and lists the host's PS3, PS2, PS1 and DC saves to download, like the Online Database
 * Apply cheat codes to saves inside Virtual Memory Cards (PS1 VMC, PS2 VMC, DC VMU)
   - New `Apply Changes` command for VMC saves
   - Hex edit save files directly on the memory card
@@ -28,10 +35,11 @@ All notable changes to the `apollo-ps3` project will be documented in this file.
 * Crash in the Hex editor when opening an empty file
 * Centered text with button icons, such as the footer help, was shifted to the right
 * USB Saves showed the old device's saves after changing "USB Saves Source" in Settings
+* FTP and Online Database URLs are shown on screen without the user name and password
 
 ### Misc
 
-* Add missing translation strings (`Open`, `Filter`, `Apply Changes`)
+* Add missing translation strings (`Open`, `Filter`, `Apply Changes`, LAN Save Sharing, `Upload all Saves to FTP`, `Copy Save to HDD (Fake USB)`)
 
 ---
 
