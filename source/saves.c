@@ -2382,7 +2382,8 @@ list_t * ReadUsbList(const char* userPath)
 	list_t *list;
 	char savePath[256];
 
-	if (dir_exists(userPath) != SUCCESS)
+	// an empty path is no source: opendir("") would read the current folder
+	if (!userPath[0] || dir_exists(userPath) != SUCCESS)
 		return NULL;
 
 	list = list_alloc();
