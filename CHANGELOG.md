@@ -23,6 +23,9 @@ All notable changes to the `apollo-ps3` project will be documented in this file.
 * Online Database and FTP backups: press `SELECT` to filter the list by platform (All, PS3, PS2, PS1, DC). The filter is remembered.
 * Footer help shows the `SELECT` button on save lists
   - `SELECT` selects saves on the Trophies, USB, HDD and Virtual Memory Card lists, and filters the Online Database
+* USB Saves source picker, with "USB Saves Source" set to `Auto-detect` (the default)
+  - When several USB drives (or Fake USB) are found, USB Saves asks which one to open; with one, it opens directly
+  - Refresh (`SQUARE`) asks again, and the source in use is shown next to the save count (e.g. `12 Saves (USB 1)`)
 
 ### Fixed
 
