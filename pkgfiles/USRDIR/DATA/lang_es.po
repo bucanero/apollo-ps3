@@ -1236,3 +1236,7 @@ msgstr "Cancelar"
 #: exec_cmd.c
 msgid "Error! No network connection"
 msgstr "¡Error! Sin conexión de red"
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr "Copiar partida guardada a HDD (USB Falso)"

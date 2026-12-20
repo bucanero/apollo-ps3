@@ -1236,3 +1236,7 @@ msgstr "Abbrechen"
 #: exec_cmd.c
 msgid "Error! No network connection"
 msgstr "Fehler! Keine Netzwerkverbindung"
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr "Spielstand auf HDD kopieren (Fake-USB)"

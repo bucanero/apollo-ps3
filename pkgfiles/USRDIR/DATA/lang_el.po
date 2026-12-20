@@ -1236,3 +1236,7 @@ msgstr "Άκυρο"
 #: exec_cmd.c
 msgid "Error! No network connection"
 msgstr "Σφάλμα! Δεν υπάρχει σύνδεση δικτύου"
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr "Αντιγραφή Αποθ.Δεδομένων στον HDD (Ψεύτικο USB)"

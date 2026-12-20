@@ -1236,3 +1236,7 @@ msgstr "取消"
 #: exec_cmd.c
 msgid "Error! No network connection"
 msgstr "错误！没有网络连接"
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr "复制存档至硬盘(HDD) (伪装 USB)"

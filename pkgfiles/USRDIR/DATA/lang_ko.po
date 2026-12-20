@@ -1236,3 +1236,7 @@ msgstr "취소"
 #: exec_cmd.c
 msgid "Error! No network connection"
 msgstr "오류! 네트워크에 연결되어 있지 않습니다"
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr "세이브 게임을 HDD에 복사 (가짜 USB)"
