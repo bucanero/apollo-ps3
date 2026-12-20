@@ -34,6 +34,14 @@ jobs:
         repository: bucanero/mini18n
         path: mini18n
 
+    # tiny3d with the RSX vertex fixes (double-buffered vertex memory):
+    # rebuilt until the toolchain ships a tiny3d that has them
+    - name: Checkout tiny3d
+      uses: actions/checkout@v4
+      with:
+        repository: wargio/tiny3D
+        path: tiny3d
+
     - name: Set env vars
       id: slug
       run: |
@@ -85,6 +93,11 @@ jobs:
       working-directory: mini18n
       run: |
         make install
+
+    - name: Install tiny3d
+      working-directory: tiny3d
+      run: |
+        make install -C lib
 
     - name: Build Apollo App Package
       run: |
