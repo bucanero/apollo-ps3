@@ -1236,3 +1236,7 @@ msgstr "Anuluj"
 #: exec_cmd.c
 msgid "Error! No network connection"
 msgstr "Błąd! Brak połączenia z siecią"
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr "Skopiuj zapis gry na HDD (Fałszywe USB)"

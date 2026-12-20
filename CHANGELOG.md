@@ -26,6 +26,10 @@ All notable changes to the `apollo-ps3` project will be documented in this file.
 * USB Saves source picker, with "USB Saves Source" set to `Auto-detect` (the default)
   - When several USB drives (or Fake USB) are found, USB Saves asks which one to open; with one, it opens directly
   - Refresh (`SQUARE`) asks again, and the source in use is shown next to the save count (e.g. `12 Saves (USB 1)`)
+* Apollo Patch Engine v3.0.2
+  - Python: `int.from_bytes()` and `int.to_bytes()` support the `'big'` byte order, and `from_bytes()` reads values larger than 64 bits
+  - Fix MicroPython slices with very large bounds, `int.to_bytes()` with length `0`, and `zlib` running out of memory on large data
+  - Files that fail to write (e.g. a full drive) are reported as an error, instead of a success
 
 ### Fixed
 
@@ -39,6 +43,7 @@ All notable changes to the `apollo-ps3` project will be documented in this file.
 * Centered text with button icons, such as the footer help, was shifted to the right
 * USB Saves showed the old device's saves after changing "USB Saves Source" in Settings
 * FTP and Online Database URLs are shown on screen without the user name and password
+* Graphics glitches when the screen changed (e.g. moving the cursor): textures or text drawn at the wrong place for a frame (tiny3d vertex buffer fix)
 
 ### Misc
 

@@ -1236,3 +1236,7 @@ msgstr "Annulla"
 #: exec_cmd.c
 msgid "Error! No network connection"
 msgstr "Errore! Nessuna connessione di rete"
+
+#: saves.c
+msgid "Copy Save to HDD (Fake USB)"
+msgstr "Copia salvataggio su HDD (USB Finto)"
